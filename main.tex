@@ -46,50 +46,18 @@
 \usepackage[round, comma]{natbib}
 \bibliographystyle{acl_natbib}
 
-% IPA, Adishila and Jaini
+% IPA
 \usepackage{polyglossia}
-\setotherlanguage{hindi}
 
 \newfontfamily\ipafont{Charis SIL}
-
-\newfontfamily\devanagarifont[
-  Path=fonts/,
-  UprightFont=Adishila.ttf,
-  Script=Devanagari,
-  Scale=1.1
-]{}
-
-\newfontfamily\prakritfont[
-  Path=fonts/,
-  UprightFont=Jaini-Regular.ttf,
-  Script=Devanagari,
-  Scale=1.1
-]{}
-
-%Tiro Devanagari Sanskrit
-%Advaita Sanskrit
-%Sanskrit 2003
-%Adishila San
-%Siddhanta
-%Aparajita
-%Adishila
 
 \newenvironment{ipa}
   {\ipafont}
   {}
 
-% Environment
-\newenvironment{prakrit}
-  {\prakritfont}
-  {}
-
-% Text command
-\newcommand{\textprakrit}[1]{{\prakritfont #1}}
-
 \usepackage{fontspec}
 
 \newcommand{\textipa}[1]{{\ipafont #1}}
-\newcommand{\textdevanagari}[1]{{\devanagarifont #1}}
 
 % First page
 \titlegraphic{\includegraphics[height=2cm]{iitkgplogo.jpg}}
@@ -118,10 +86,6 @@ Phylolinguistics}
 \begin{document}
 
 \frame{\titlepage}
-
-% \begin{frame}{Table of contents}
-%     \tableofcontents
-% \end{frame}
 
 \section{Introduction}
 \begin{frame}{A simple question}
