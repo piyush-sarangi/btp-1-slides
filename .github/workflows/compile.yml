@@ -1,0 +1,47 @@
+name: Compile and publish slides
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-full \
+            fonts-charis fonts-noto-color-emoji inkscape
+
+      - name: Compile slides
+        run: |
+          latexmk -lualatex -shell-escape \
+            -interaction=nonstopmode -halt-on-error main.tex
+
+      - name: Prepare PDF
+        run: |
+          mkdir -p public
+          cp main.pdf public/slides.pdf
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+
+    steps:
+      - uses: actions/deploy-pages@v4
