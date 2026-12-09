@@ -1,0 +1,478 @@
+\documentclass[10pt]{beamer}
+\usepackage{graphicx}
+\usepackage{mathtools}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usetheme{CambridgeUS}
+\usecolortheme{dolphin}
+\setbeamertemplate{headline}{}
+\usepackage{siunitx}
+\usepackage{svg}
+\usepackage[table]{xcolor}
+\usepackage{appendixnumberbeamer}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+\usepackage{emoji}
+\usepackage{tikz-dependency}   
+
+\usepackage{booktabs}
+\setcounter{footnote}{2}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning, shadows, arrows.meta}
+
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue, citecolor=blue}
+
+\usepackage{parskip}
+\sisetup{detect-all}
+\beamertemplatenavigationsymbolsempty
+
+% Colors and Themes
+\definecolor{myNewColorA}{RGB}{196, 18, 48}
+\definecolor{myNewColorB}{RGB}{220, 90, 110}
+\definecolor{myNewColorC}{RGB}{245, 190, 195}
+\setbeamercolor*{palette primary}{bg=myNewColorC}
+\setbeamercolor*{palette secondary}{bg=myNewColorB, fg = white}
+\setbeamercolor*{palette tertiary}{bg=myNewColorA, fg = white}
+\setbeamercolor*{titlelike}{fg=myNewColorA}
+\setbeamercolor*{title}{bg=myNewColorA, fg = white}
+\setbeamercolor*{item}{fg=myNewColorA}
+\setbeamercolor*{caption name}{fg=myNewColorA}
+\usefonttheme{professionalfonts}
+
+% Citation
+\usepackage[round, comma]{natbib}
+\bibliographystyle{acl_natbib}
+
+% IPA, Adishila and Jaini
+\usepackage{polyglossia}
+\setotherlanguage{hindi}
+
+\newfontfamily\ipafont{Charis SIL}
+
+\newfontfamily\devanagarifont[
+  Path=fonts/,
+  UprightFont=Adishila.ttf,
+  Script=Devanagari,
+  Scale=1.1
+]{}
+
+\newfontfamily\prakritfont[
+  Path=fonts/,
+  UprightFont=Jaini-Regular.ttf,
+  Script=Devanagari,
+  Scale=1.1
+]{}
+
+%Tiro Devanagari Sanskrit
+%Advaita Sanskrit
+%Sanskrit 2003
+%Adishila San
+%Siddhanta
+%Aparajita
+%Adishila
+
+\newenvironment{ipa}
+  {\ipafont}
+  {}
+
+% Environment
+\newenvironment{prakrit}
+  {\prakritfont}
+  {}
+
+% Text command
+\newcommand{\textprakrit}[1]{{\prakritfont #1}}
+
+\usepackage{fontspec}
+
+\newcommand{\textipa}[1]{{\ipafont #1}}
+\newcommand{\textdevanagari}[1]{{\devanagarifont #1}}
+
+% First page
+\titlegraphic{\includegraphics[height=2cm]{iitkgplogo.jpg}}
+\setbeamerfont{title}{size=\large}
+\setbeamerfont{subtitle}{size=\small}
+\setbeamerfont{author}{size=\small}
+\setbeamerfont{date}{size=\small}
+\setbeamerfont{institute}{size=\small}
+
+\title[Computational Phylolinguistics]{Vedic at the root: A Bayesian Workflow for Indo-Aryan
+Phylolinguistics}
+\subtitle{Presentation for Project - I (E47002)}
+
+\author[Piyush Sarangi]{
+    \textbf{Piyush Sarangi - 23EE3AI21}
+}
+
+\institute[]{
+    Department of Electrical Engineering, IIT KGP
+}
+% ------------------------------------------------
+
+\date[November 2026]{\today}
+
+\setbeamertemplate{frametitle continuation}{} 
+\begin{document}
+
+\frame{\titlepage}
+
+% \begin{frame}{Table of contents}
+%     \tableofcontents
+% \end{frame}
+
+\section{Introduction}
+\begin{frame}{A simple question}
+
+\setcounter{footnote}{0}
+
+    \begin{itemize}
+        \item \textbf{The popular misconception:} Piyush speaks in Bengali. 
+        \begin{itemize}
+            \item NOPE! ( I speak Odia! )
+            \item The question arises, why does no-one think that I am speaking in Gujarati? 
+        \end{itemize}
+        
+        \item \textbf{Let's formalise!} 
+        \begin{itemize}
+            \item Are Odia and Bengali more closely \textcolor{red}{related} to each other
+            than either is to Gujarati?
+            \item There must be some similarities in both Odia and Bengali that are \textit{too hard} to dismiss as coincidence \textit{with high probability}
+        \end{itemize}
+
+        \item \textbf{The Catch:} 
+        \begin{itemize}
+            \item Not all similarity implies history  \item Universal human biology: Mama/Papa \citep{Jakobson-mama-papa}
+            \item (Fun?) Coincidences!\footnote{There are no accidents - \textit{Master Oogway}} "Dog" in Mbabaram \citep{Dixon_1966}
+        \end{itemize}
+        
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Cognates: clues to a common ancestor}
+
+\begin{columns}[T] % Align columns at the top
+    
+    % Left Column: Table
+    \begin{column}{0.5\textwidth}
+        \vspace{3pt} % Optional adjustment to align with image top
+        \begin{itemize}
+        
+        \item \textbf{A puzzle}
+            \vspace{20pt}
+
+            \begin{tabular}{l|l|l}
+            \textbf{Sanskrit} & \textbf{Greek} & \textbf{Latin} \\
+            \hline
+            mātṛ & mētēr & māter \\
+            pitṛ & patēr & pater \\
+            tri & treis & tres
+            \end{tabular}
+
+        \vspace{20pt}
+        
+        \item \textbf{Cognates:} Words inherited from a common ancestor
+
+        \vspace{20pt}
+        
+        \item \textbf{The birth of modern Philology}
+        Sir William Jones's address before the Asiatic Society on 2 February 1786 \citep{jones1824discourses}
+        
+        \end{itemize}
+        
+    \end{column}%
+    
+    % Right Column: Image
+    \begin{column}{0.45\textwidth}
+        \begin{figure}
+            \centering
+            \includegraphics[width=\linewidth]{Jones.jpg}
+            \caption{Sir William Jones; image by \citep{heath1799jones}}
+            \label{fig:William Jones}
+        \end{figure}
+    \end{column}
+
+\end{columns}
+
+\end{frame}
+
+\begin{frame}{The Indo-Aryan language family}
+
+\begin{figure}
+    \centering
+        \includegraphics[width=\linewidth]{Indo-aryan.jpg}
+        \caption{The Indo-Aryan language family \citep{IvaniPaudyalPeterson+2020+287+326}}
+        \label{fig:IA-divided}
+    \end{figure}
+
+\end{frame}
+
+\section{Algorithms}
+
+\begin{frame}{From lexical similarity to a simple tree}
+\centering
+\small
+
+% ================= TOP HALF : ANALYSIS =================
+\begin{columns}[T]
+
+  % --- Analysis column 1: distance table ---
+  \begin{column}{0.48\textwidth}
+    \begin{table}
+      \centering
+      \begin{tabular}{lccc}
+               & Odia & Bengali & Gujarati \\
+        \hline
+        Odia     & --   &         &          \\
+        Bengali  & 0.18 & --      &          \\
+        Gujarati & 0.31 & 0.39    & --       \\
+      \end{tabular}
+      \caption{Approximate lexical distances}
+      \label{tab:distance}
+    \end{table}
+  \end{column}
+
+  % --- Analysis column 2: bullet points ---
+  \begin{column}{0.48\textwidth}
+    \begin{itemize}
+      \item Convert similarity to distance:
+            $d \stackrel{\text{def}}{=} 1 - s$
+      \item We use UPGMA \citep{Sokal1958ASM} to get the tree
+    \end{itemize}
+  \end{column}
+
+\end{columns}
+
+\vfill                     % push figures to the bottom half
+
+% ================= BOTTOM HALF : TWO FIGURES IN PARALLEL =================
+\begin{columns}[T]
+
+  \begin{column}{0.48\textwidth}
+    \begin{figure}
+      \centering
+      \includegraphics[width=0.9\linewidth]{upgma.png}
+      \caption{Our first tree!}
+    \end{figure}
+  \end{column}
+
+  \begin{column}{0.48\textwidth}
+    \begin{figure}
+      \centering
+      \includegraphics[width=0.9\linewidth]{tree.png}
+      \caption{A Typical representation in Linguistics book!}
+    \end{figure}
+  \end{column}
+
+\end{columns}
+
+\end{frame}
+
+\begin{frame}{Aal iiz \textcolor{blue}{NOT} well \emoji{frowning-face}}
+
+\begin{enumerate}
+
+    \item No uncertainty
+
+    \item Not generative
+
+\end{enumerate}
+
+\begin{block}{Solution?}
+    \begin{itemize}
+        \item Model based approach
+        \item Continuous time Markov Chains
+    \end{itemize}
+\end{block}
+
+CTMC The setup:
+
+\begin{enumerate}
+    \item A word can be gained or lost along a branch
+    \item Sample trees using BEAST \citep{10.1371/journal.pcbi.1006650}\footnote{for RL based: \cite{10.1093/molbev/msae105}}
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Going back to the original question}
+
+\begin{center}
+    {\Huge \textcolor{myNewColorA}{\textbf{9{,}001 / 9{,}001}}}
+
+    \vspace{0.2cm}
+
+    {\large retained posterior trees}
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{enumerate}
+    \item Odia--Bengali is the closer pair: 9{,}001 trees
+    \item Odia--Gujarati is the closer pair: 0 trees
+    \item Bengali--Gujarati is the closer pair: 0 trees
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\begin{block}{Reading the result}
+In every sampled tree, MRCA(Odia, Bengali)\footnote{Most recent common ancestor} is more recent than MRCA(Odia, Gujarati)
+\end{block}
+
+
+\begin{center}
+    \scriptsize \textbf{Model specifications: }Covarion model, dated vedic tip\footnote{
+    \small
+    $
+t_{\mathrm{Vedic}}=3000+Z,
+\qquad \log Z\sim N(\log700,\,0.8^2).
+$ \citep{Heggarty2023}}, BEAST 2.6.7 \citep{10.1371/journal.pcbi.1006650}, one chain
+\end{center}
+
+\end{frame}
+
+\begin{frame}{An overview of earlier works}
+\footnotesize
+
+\begin{tabular}{lccc}
+
+\textbf{Work} & \textbf{\# Indo-Aryan languages} & \textbf{Method} & \textbf{Data}\\
+\midrule
+\cite{550033} & 35 & StarLing\footnote{distance-based} & Cognate\\
+
+\cite{cathcart-2019-gaussian} & ?\footnote{All the languages in \cite{turner1999comparative}} & Gaussian process & Phonetic\\
+
+\cite{cathcart-2019-toward} & ? & RNN & Phonetic\\
+
+\cite{cathcart-rama-2020-disentangling} & 61 & LSTM  & Phonetic\\
+\cite{Heggarty2023} & 19 & Sampled ancestors & Cognate\\
+
+\textbf{Ours} & \textbf{35 + Vedic} & \textbf{Dated tip} & Cognate\\
+
+\end{tabular}
+
+\vspace{0.3cm}
+
+\begin{block}{Our contribution}
+\begin{enumerate}
+    \item Cognate encoding of Vedic based on \cite{Трофимов+2020+227+248}
+    \item Model-based: a state-of-the-art covarion model, interpretable with uncertainty quantified
+    \item Assessment of \cite{550033} (biggest cognate Indo-Aryan dataset)
+    \item A small step in the long line from \cite{hoernle1880comparative} to \cite{zoller2016outer} on classifying Indo-Aryan
+\end{enumerate}
+\end{block}
+
+We note that cognate judgements are extremely difficult to get; phonetic data is easier to extract.
+\end{frame}
+
+\begin{frame}{The summary!}
+
+\begin{figure}
+    \centering  \includegraphics[width=0.5\linewidth]{summary_final_tree.png}
+    \caption{The Indo-Aryan language family}
+    \label{fig:summary tree}
+\end{figure}
+
+\end{frame}
+
+\begin{frame}{The densitree!}
+
+\begin{figure}
+    \centering
+        \includegraphics[width=0.5\linewidth]{densitree.png}
+        \caption{The Indo-Aryan language family}
+        \label{fig:density}
+    \end{figure}
+
+\end{frame}
+
+\section{Summary}
+\begin{frame}{But this is just the beginning!}
+
+\begin{center}
+    {\large We have just seen a tree.} {\huge \emoji{evergreen-tree}}
+
+    \vspace{0.15cm}
+
+    \textcolor{olive}{{\LARGE\itshape The whole forest awaits us!}}
+\end{center}
+
+\vspace{0.6cm}
+
+\begin{block}{A tree is only a starting point}
+    \begin{itemize}
+        \item Similarity is not the same as shared history
+        \item Languages borrow words and influence one another
+        \item Different data and methods can yield \textit{(very)} different trees
+    \end{itemize}
+\end{block}
+
+\vspace{0.3cm}
+
+\begin{center}
+    \large
+    Can we reconstruct the past from evidence\\
+    that survives in the present?
+\end{center}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks]{References}
+    \begin{footnotesize}  
+    % removes the I, II numbering
+    \bibliography{references}
+    \end{footnotesize}
+\end{frame}
+
+\begin{frame}
+    \vspace{1.5cm}
+    \centering
+    \textcolor{myNewColorA}{\Huge \textbf{Questions? }}
+    
+    \vspace{1.0cm}
+    
+    \textcolor{myNewColorA}{\Huge \textbf{Thank you! }}
+    
+    \vspace{1.0cm}
+    
+    \vspace{0.5cm}
+
+
+\end{frame}
+
+\appendix
+
+\begin{frame}{Appendix: Comparison with \citep{550033}}
+\small
+\centering
+\begin{tabular}{lc}
+
+\textbf{Relationship} & \textbf{Retained trees (of 9{,}001)} \\
+\midrule
+Insular--Continental split & 8{,}997 \\
+Marathi--Konkani pair & 9{,}001 \\
+Gojri--Hindko pair & 9{,}001 \\
+Himachali--Kullui--Mandeali clade & 9{,}001 \\
+Romani--Domaaki pair & 8{,}998 \\
+Braj--Mewati pair & 8{,}998 \\
+Awadhi--Kumauni pair & 84.6\% \\
+Hindi--Dakhini--Punjabi clade & 64.8\% \\
+\midrule
+Sampled Western Hindi clade & 0 \\
+Seven-variety Pahari clade & 0 \\
+Braj--Marwari--Mewati clade & 0 \\
+\midrule
+Banjari: nearest relative Wagdi / Marwari & 33.9\% / 31.5\% \\
+
+\end{tabular}
+
+\vspace{0.3cm}
+
+\begin{enumerate}
+    \item Agree: Insular--Continental split, Marathi--Konkani, Gojri--Hindko, western Pahari, Romani--Domaaki
+    \item Differ: Western Hindi, Pahari and Braj--Marwari--Mewati groups never form clades
+    \item Unresolved: Banjari has no majority placement
+\end{enumerate}
+\end{frame}
+
+\end{document}
